@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajasthan Interactive Map</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 { color: #2c3e50; }
+
+        #map-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* Map Styling */
+        #rajasthan-map {
+            width: 100%;
+            max-width: 700px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+        }
+
+        .district {
+            fill: #bdc3c7; /* Default Gray Color */
+            stroke: #ffffff;
+            stroke-width: 1.5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .district:hover {
+            fill: #3498db; /* Blue on hover */
+            transform: scale(1.01);
+        }
+
+        /* Details Box Styling */
+        #info-card {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none; /* Initially hidden */
+            border-top: 5px solid #3498db;
+            text-align: left;
+        }
+
+        #info-card h2 { margin-top: 0; color: #2980b9; }
+        .highlight { font-weight: bold; color: #e67e22; }
+
+    </style>
+</head>
+<body>
+
+    <h1>Rajasthan District Map</h1>
+    <p>Kisi bhi jile (district) par click karein details dekhne ke liye</p>
+
+    <div id="map-wrapper">
+        <svg id="rajasthan-map" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            
+            <path class="district" d="M350,200 L420,180 L440,230 L370,250 Z" 
+                  onclick="updateDetails('Jaipur', 'Jaipur', 'Ise Pink City kaha jata hai aur yeh Rajasthan ki rajdhani hai.')" />
+            
+            <path class="district" d="M150,250 L250,230 L270,330 L170,350 Z" 
+                  onclick="updateDetails('Jodhpur', 'Jodhpur', 'Ise Blue City aur Sun City ke naam se jana jata hai.')" />
+
+            <path class="district" d="M300,260 L350,255 L360,310 L310,320 Z" 
+                  onclick="updateDetails('Ajmer', 'Ajmer', 'Yeh Rajasthan ka Hriday (Heart) kehlata hai.')" />
+
+            </svg>
+
+        <div id="info-card">
+            <h2 id="d-name">District Name</h2>
+            <p><strong>Headquarters:</strong> <span id="d-head" class="highlight"></span></p>
+            <p id="d-desc">Description will appear here...</p>
+        </div>
+    </div>
+
+    <script>
+        function updateDetails(name, head, desc) {
+            const card = document.getElementById('info-card');
+            
+            // Show the card
+            card.style.display = 'block';
+            
+            // Update Text
+            document.getElementById('d-name').innerText = name;
+            document.getElementById('d-head').innerText = head;
+            document.getElementById('d-desc').innerText = desc;
+
+            // Smooth Scroll to details
+            card.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
